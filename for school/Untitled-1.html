@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="Ghalib School Kot Addu — building a community of lifelong learners, thinkers, and innovators.">
+  <title>Ghalib School | Kot Addu</title>
+  <style>
+    :root {
+      --green: #123c35;
+      --green-light: #1d5b4e;
+      --gold: #e8b64e;
+      --cream: #fbf8ef;
+      --ink: #1e2b27;
+      --muted: #61716b;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 2;
+      color: var(--white);
+    }
+    nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 800; font-size: 1.12rem; text-decoration: none; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { text-decoration: none; font-weight: 650; font-size: .94rem; }
+    .nav-links a:hover { color: var(--gold); }
+    .hero {
+      min-height: 670px;
+      padding: 150px 0 100px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(10, 39, 34, .94), rgba(10, 39, 34, .64)),
+        radial-gradient(ellipse at 75% 30%, #4a8165 0, #123c35 58%, #0c2c27 100%);
+    }
+    .hero-content { max-width: 760px; }
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 14px 0; font-size: clamp(2.8rem, 7vw, 5.7rem); line-height: 1.02; }
+    .hero p { max-width: 650px; font-size: clamp(1.05rem, 2vw, 1.25rem); color: #e8eee9; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #213328;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button.secondary { background: transparent; color: white; border: 1px solid #ffffff8c; }
+    section { padding: 82px 0; }
+    .section-heading { max-width: 700px; margin-bottom: 34px; }
+    .section-heading h2 { margin: 6px 0 10px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .intro-grid, .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; }
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px #18392c0d;
+    }
+    .panel h3 { margin-top: 0; }
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+    .value {
+      border-radius: 14px;
+      background: #edf3ec;
+      padding: 20px;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .principal { border-left: 4px solid var(--gold); padding-left: 16px; }
+    .gallery-section { background: #f1eee4; }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .photo {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #dce8dc, #b9cbb9);
+      display: grid;
+      place-items: center;
+      color: #355446;
+      font-weight: 750;
+    }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .photo img:not([src]) { display: none; }
+    .photo img.loaded + span { display: none; }
+    .contact-card { display: flex; gap: 14px; margin: 18px 0; }
+    .contact-card strong { display: block; }
+    .contact-card a { color: var(--green-light); overflow-wrap: anywhere; }
+    .contact-icon {
+      flex: 0 0 42px; height: 42px; display: grid; place-items: center;
+      background: #edf3ec; border-radius: 50%; color: var(--green);
+    }
+    .hashtags { color: var(--green-light); font-weight: 750; margin-top: 22px; }
+    footer { padding: 28px 0; color: #dce8df; background: #0c2c27; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .84rem; }
+      .intro-grid, .contact-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .values { grid-template-columns: 1fr; }
+      .hero { min-height: 610px; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav-links a:first-child { display: none; }
+      nav { min-height: 70px; }
+      section { padding: 62px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">GHALIB <span>SCHOOL</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-content">
+        <span class="eyebrow">Welcome to Ghalib School</span>
+        <h1>Learning today.<br>Leading tomorrow.</h1>
+        <p>Building a community of lifelong learners, thinkers, and innovators. Shaping tomorrow’s leaders.</p>
+        <div class="actions">
+          <a class="button" href="#contact">Join the Ghalib School family</a>
+          <a class="button secondary" href="#gallery">Explore our school</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Our school</span>
+          <h2>A place to learn, create, and grow</h2>
+          <p>At Ghalib School, students are encouraged to learn with curiosity, think with confidence, and discover their potential.</p>
+        </div>
+        <div class="intro-grid">
+          <div class="panel">
+            <h3>Academics, Arts &amp; Athletics</h3>
+            <p>We believe a strong education nurtures the whole student. Our school community celebrates learning, creativity, participation, and school pride.</p>
+            <div class="values">
+              <div class="value">Academics</div>
+              <div class="value">Arts</div>
+              <div class="value">Athletics</div>
+            </div>
+            <p class="hashtags">#SchoolPride &nbsp; #Education</p>
+          </div>
+          <div class="panel">
+            <h3>Leadership</h3>
+            <p class="principal"><strong>Principal: Mushtaq Qaisrani</strong></p>
+            <p>Join the Ghalib School family and be part of a community shaping tomorrow’s leaders.</p>
+            <a class="button" href="https://wa.me/923442857476">Chat with us on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">School life</span>
+          <h2>Moments at Ghalib School</h2>
+          <p>A selection of moments from school events and activities.</p>
+        </div>
+        <div class="gallery" id="gallery-grid" aria-label="School photo gallery"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Get in touch</span>
+          <h2>We’d love to hear from you</h2>
+          <p>Contact Ghalib School Kot Addu for inquiries and information.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="panel">
+            <h3>Contact details</h3>
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">⌖</span>
+              <div><strong>Address</strong>Ward no 14/F mohalla Buzdar town, Kot Addu, Pakistan</div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">◷</span>
+              <div><strong>Hours</strong>Always open</div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">☎</span>
+              <div><strong>Phone</strong><a href="tel:+923331720517">0333 1720517</a></div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">✉</span>
+              <div><strong>Email</strong><a href="mailto:mushtaqahmedu06@gmail.com">mushtaqahmedu06@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Connect with us</h3>
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">W</span>
+              <div><strong>WhatsApp</strong><a href="https://wa.me/923442857476">+92 344 2857476</a></div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">f</span>
+              <div><strong>Messenger</strong><a href="https://www.facebook.com/messages/t/61587398753244/">Ghalib school kot addu</a></div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">◎</span>
+              <div><strong>Service area</strong>Kot Addu, Punjab, Pakistan</div>
+            </div>
+            <p><a class="button" href="https://www.facebook.com/profile.php?id=61587398753244">Visit our Facebook page</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><strong>Ghalib School Kot Addu</strong></span>
+      <span><strong>Building lifelong learners, thinkers, and innovators.</strong></span>
+      <span><strong>Made By: Malik Muhammad Husain Qadir </strong></span>
+    </div>
+  </footer>
+
+  <script>
+    const gallery = document.getElementById("gallery-grid");
+    const photos = [
+      "860556686_122139377823246625_2674016533175223159_n.jpg",
+      "860649407_122139378399246625_3755583496843169163_n.jpg",
+      "860829595_122139377733246625_8834263408663988265_n.jpg",
+      "861222168_122139377925246625_8173357182743727238_n.jpg",
+      "861575314_122139377517246625_6358885720513683453_n.jpg",
+      "861575317_122139378351246625_190135677869112627_n.jpg",
+      "861748283_122139377391246625_2399529609624979651_n.jpg",
+      "862046254_122139378225246625_2069442867748903553_n.jpg",
+      "862071366_122139378309246625_5358873812931471118_n.jpg",
+      "862348777_122139377781246625_6761503825080641353_n.jpg",
+      "862466682_122139378447246625_8933435681554560161_n.jpg",
+      "862660098_122139378015246625_2811917331677187993_n.jpg",
+      "862730738_122139378183246625_7764421386632776205_n.jpg",
+      "862752674_122139377205246625_4921749592010205909_n.jpg",
+      "862867233_122139378267246625_6102150565184036759_n.jpg",
+      "863298448_122139377607246625_6325682685129593365_n.jpg",
+      "863298471_122139377649246625_770536530141305487_n.jpg",
+      "863389804_122139377973246625_8740589666720407514_n.jpg",
+      "863519879_122139378489246625_3258462376383155177_n.jpg",
+      "863695462_122139377295246625_725904239504545583_n.jpg",
+      "863828255_122139378141246625_7085383406217815560_n.jpg",
+      "863887617_122139377565246625_2864086226431220298_n.jpg",
+      "864763699_122139378099246625_4410967563592808351_n.jpg",
+      "865974202_122139377877246625_4793998952311545358_n.jpg",
+      "866318063_122139377475246625_2326778841285910453_n.jpg",
+      "866627547_122139378057246625_7603438285719048821_n.jpg",
+      "866902258_122139377349246625_5226551522316104360_n.jpg"
+    ];
+
+    photos.forEach((photo, index) => {
+      const tile = document.createElement("div");
+      tile.className = "photo";
+      tile.innerHTML = `<img src="assets/gallery/${photo}" alt="Ghalib School photo ${index + 1}" loading="lazy"><span>School photo ${index + 1}</span>`;
+      const img = tile.querySelector("img");
+      img.addEventListener("load", () => img.classList.add("loaded"));
+      img.addEventListener("error", () => img.removeAttribute("src"));
+      gallery.appendChild(tile);
+    });
+  </script>
+</body>
+</html>
